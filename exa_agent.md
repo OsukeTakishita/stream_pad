@@ -25,9 +25,9 @@ Windows PCをスマートフォンやタブレットから操作するStreamPad�
 
 ## 現在の状況
 - 現行起動対象は `stream_pad.py`。既存設定とアイコンを維持する方針。
-- マウスワーカー末尾の固定10ms sleepを削除し、キュー待機でイベント処理する方式に変更。
+- マウスワーカー末尾の固定10ms sleepを削除し、移動中は最大10msのキュー待機、静止中はイベント到着まで待機する方式。
 - `python _tools/run_checks.py` は PASS。構文チェック34ファイル、テスト3件成功。
-- 変更をコミット済み: `5af381d`（`Remove mouse worker polling delay`）。ブランチは `main`。作業ツリーの変更はなく、`RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡のまま。
+- 変更はコミット済み: `5af381d`（`Remove mouse worker polling delay`）、メモ更新は `56081b7`。ブランチは `main`。`stream_pad.py` と引き継ぎメモに未コミット変更はない。`RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡。
 - マウスワーカー専用テストは未追加。実機で遅延・滑らかさ・CPU負荷を確認していない。リモート設定・pushは未実施。
 
 ## 次にやること
