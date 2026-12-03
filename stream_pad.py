@@ -112,8 +112,9 @@ def mouse_worker():
 
     while True:
         try:
-            while not mouse_queue.empty():
-                evt = mouse_queue.get_nowait()
+            timeout = 0.01 if abs(vx) > 0.1 or abs(vy) > 0.1 else None
+            evt = mouse_queue.get(timeout=timeout)
+            while True:
                 action = evt.get('action')
 
                 if action == 'move':
@@ -139,6 +140,7 @@ def mouse_worker():
                     else:
                         if dy_scroll != 0: ctypes.windll.user32.mouse_event(MOUSEEVENTF_WHEEL, 0, 0, dy_scroll, 0)
                         if dx_scroll != 0: ctypes.windll.user32.mouse_event(MOUSEEVENTF_HWHEEL, 0, 0, dx_scroll, 0)
+                evt = mouse_queue.get_nowait()
         except queue.Empty: pass
 
         if abs(vx) > 0.1 or abs(vy) > 0.1:
