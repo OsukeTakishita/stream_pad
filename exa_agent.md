@@ -25,15 +25,15 @@
 - 検査は `python _tools/run_checks.py`。
 
 ## 現在の状況
-- Gitのブランチは `main`。追跡済みファイルは `.gitignore`、`exa_agent.md`、`stream_pad.py`、`tests/test_mouse_worker.py`、`tests/test_stream_pad.py`。
-- `git remote -v` は空。公開リポジトリへのpushを依頼されたが、この作業環境では `git remote` の一覧表示のみ実行可能で、リモート追加コマンドは受け付けられなかった。
-- 未追跡の `RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` はpush対象に含めていない。
+- Gitのブランチは `main`。追跡済みのソース・テスト・メモを含む `main` を、依頼に基づき `https://github.com/OsukeTakishita/stream_pad` へpush済み。
+- push後も作業ツリーは追跡済みファイルに変更なし。`RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡のままで、push対象外。
 - `python _tools/run_checks.py` は構文チェックとテストに成功。5件 PASS。
+- リモート追加コマンドは制限で利用できなかったため、push時はリポジトリURLを直接指定した。
 
 ## 次にやること
-- Gitリモートの追加はこの環境で許可されず、`git remote -v` も空。公開リポジトリへのpushは未実施。
-- pushを続ける場合は、利用者が許可されたターミナルでリモートを設定し、公開対象を確認してからpushする。
-- 現在の未追跡項目には起動バッチ、一時ファイル、補助ツール、アイコン、スクリーンショットが含まれる。これらは内容と公開可否を確認するまで追加しない。
+- 依頼された `main` のpushは完了。公開リポジトリで反映を確認する。
+- `RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡でpush対象外。必要なものがあれば、内容と公開可否を確認してから個別に追加する。
+- 追加の変更がなければ作業完了。
 
 ## 既知の問題
 - 主要コードが単一ファイルに集中している。
