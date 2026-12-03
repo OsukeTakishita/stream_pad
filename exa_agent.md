@@ -25,9 +25,9 @@
 - 検査は `python _tools/run_checks.py`。
 
 ## 現在の状況
-- Gitのブランチは `main`。未追跡として `RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` がある。
+- Gitのブランチは `main`。メモ更新はコミット済み。`RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡。
 - 前回の検査は PASS（構文チェック35ファイル、テスト5件成功）。
-- デスクトップのStreamPadショートカットは未確認。画面操作は許可されず、コマンドでの調査を試したが、標準的なDesktopパスは存在しなかった。
+- デスクトップのStreamPadショートカットは未確認。標準的なDesktopパスとOneDrive内には見つからず、`C:/Users/100057/Links` に `Desktop.lnk` があることを確認した。画面操作は許可されていない。
 
 ## 次にやること
 - デスクトップのStreamPadショートカットのリンク先を確認する。全モニターの縮小スクリーンショットでは特定できなかったため、次回は必要なら対象モニターを個別に撮影する。
