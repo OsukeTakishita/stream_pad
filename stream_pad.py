@@ -154,7 +154,6 @@ def mouse_worker():
         else:
             vx, vy, sub_x, sub_y = 0.0, 0.0, 0.0, 0.0
 
-        time.sleep(0.01)
 
 threading.Thread(target=mouse_worker, daemon=True).start()
 
