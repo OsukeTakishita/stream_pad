@@ -26,8 +26,9 @@
 
 ## 現在の状況
 - マウスワーカーの専用テストを追加し、`python _tools/run_checks.py` は PASS（構文チェック35ファイル、テスト5件成功）。
-- テストとメモの更新をコミット済み: `d0f9512`（`Add mouse worker tests`）。ブランチは `main`。
-- `RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡。
+- テストとメモをコミット済み: `d0f9512`。実機確認を次の作業にするメモ更新もコミット済み: `a42ed89`。ブランチは `main`。
+- 作業ツリーは前回確認時、未追跡の `RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` があり、追跡ファイルに未コミット変更はなかった。
+- 実機での遅延・滑らかさ・CPU負荷は未確認。
 
 ## 次にやること
 - 実機でマウス操作の遅延・滑らかさ・CPU負荷を確認する。
