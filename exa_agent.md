@@ -25,9 +25,9 @@
 - 検査は `python _tools/run_checks.py`。
 
 ## 現在の状況
-- Gitのブランチは `main`。引き継ぎメモの更新をコミット `b309995` に記録済み。起動バッチ、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡。
-- `RUN_STREAM_PAD.bat` を起動する `StreamPad.lnk` をデスクトップに新規作成済み。作成コマンドは正常終了したが、リンク先の実機確認は未実施。
-- 利用者から実機での遅延・滑らかさ・CPU負荷に問題なしとの報告あり。
+- Gitのブランチは `main`。追跡済みファイルは `.gitignore`、`exa_agent.md`、`stream_pad.py`、`tests/test_mouse_worker.py`、`tests/test_stream_pad.py`。
+- `git remote -v` は空。公開リポジトリへのpushを依頼されたが、この作業環境では `git remote` の一覧表示のみ実行可能で、リモート追加コマンドは受け付けられなかった。
+- 未追跡の `RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` はpush対象に含めていない。
 - `python _tools/run_checks.py` は構文チェックとテストに成功。5件 PASS。
 
 ## 次にやること
