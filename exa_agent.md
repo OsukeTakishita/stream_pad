@@ -25,9 +25,8 @@
 - 検査は `python _tools/run_checks.py`。
 
 ## 現在の状況
-- マウスワーカーの専用テストを追加した。
-- `python _tools/run_checks.py` は PASS。構文チェック35ファイル、テスト5件成功。
-- ブランチは `main`。`tests/test_mouse_worker.py` はステージ済み。メモの更新後に変更をコミットする。
+- マウスワーカーの専用テストを追加し、`python _tools/run_checks.py` は PASS（構文チェック35ファイル、テスト5件成功）。
+- テストとメモの更新をコミット済み: `d0f9512`（`Add mouse worker tests`）。ブランチは `main`。
 - `RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡。
 
 ## 次にやること
