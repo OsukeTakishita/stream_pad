@@ -1,46 +1,44 @@
 # StreamPad 引き継ぎメモ
 
 ## 目的
-Windows PCをスマートフォンやタブレットから操作するStreamPadを、既存設定との互換性を保ちながら低遅延・高機能化する。
+既存設定との互換性を保ちながら、StreamPadの通信・マウス入力経路を改善する。
 
 ## 仕様と決定事項
-- 現行のボタン設定と主要機能を引き継ぎ、段階的に刷新する。
-- 既存の `config.json` と `icon/` は維持する。
+- 現行の `stream_pad.py` と既存の `config.json`、`icon/` を維持する。
 - Gitで管理する。公開GitHubリポジトリは `https://github.com/OsukeTakishita/stream_pad`。
-- 体感遅延の大きい通信・マウス入力経路を優先して改善する。
-- 外部アクセス可能な操作ボタンを含むため、実行する操作の入力検証とエラー応答も改善対象にする。
+- マウスワーカーは、移動中に最大10msのキュー待機を行い、静止中はイベント到着まで待つ。
+- マウスワーカーの専用テストはASTで関数を読み込み、キューと入力APIを置き換えて画面なしで検証する。
 
 ## ファイル構成
 - `stream_pad.py`: 現行の起動対象。Flaskサーバー、API、画面、入力処理を含む。
 - `config.json`: ボタン・レイアウト設定。
 - `icon/`: ボタン用アイコン。
 - `RUN_STREAM_PAD.bat`: Windows起動用バッチ。
-- `stream_pad_v1.py`〜`stream_pad_v31.py`: 過去版。現時点では変更しない。
+- `stream_pad_v1.py`〜`stream_pad_v31.py`: 過去版。変更しない。
+- `tests/test_stream_pad.py`: 設定ヘルパーのテスト。
+- `tests/test_mouse_worker.py`: マウスワーカーのイベント処理テスト。
 - `_tools/`: 検査・補助ツール。変更しない。
 
 ## 実行方法
 - `RUN_STREAM_PAD.bat` を起動する。
-- 開発時は作業フォルダで `python stream_pad.py`。
+- 開発時は `python stream_pad.py`。
 - 検査は `python _tools/run_checks.py`。
 
 ## 現在の状況
-- 現行起動対象は `stream_pad.py`。既存設定とアイコンを維持する方針。
-- マウスワーカー末尾の固定10ms sleepを削除し、移動中は最大10msのキュー待機、静止中はイベント到着まで待機する方式。
-- `python _tools/run_checks.py` は PASS。構文チェック34ファイル、テスト3件成功。
-- 変更はコミット済み: `5af381d`（`Remove mouse worker polling delay`）、メモ更新は `56081b7`。ブランチは `main`。`stream_pad.py` と引き継ぎメモに未コミット変更はない。`RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡。
-- マウスワーカー専用テストは未追加。実機で遅延・滑らかさ・CPU負荷を確認していない。リモート設定・pushは未実施。
+- マウスワーカーの専用テストを追加した。
+- `python _tools/run_checks.py` は PASS。構文チェック35ファイル、テスト5件成功。
+- ブランチは `main`。`tests/test_mouse_worker.py` はステージ済み。メモの更新後に変更をコミットする。
+- `RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡。
 
 ## 次にやること
+- テスト追加とメモ更新をコミットする。
 - 実機で遅延・滑らかさ・CPU負荷を確認する。
-- マウスワーカーのキュー待機と入力イベント処理に専用テストを追加するか検討する。
-- 次のコード変更後は `python _tools/run_checks.py` を実行する。
 - リモート設定やpushは、必要性を確認してから別途行う。
 
 ## 既知の問題
 - 主要コードが単一ファイルに集中している。
-- マウス処理にポーリングと短い固定 sleep があり、入力遅延・CPU負荷の改善余地がある。
-- 一部のAPIが入力内容を十分に検証せず、例外時の応答も限定的。
-- ネットワーク公開範囲と操作APIのアクセス制御を確認する必要がある。
+- 実機で遅延・滑らかさ・CPU負荷を確認していない。
+- 一部のAPIの入力検証とエラー応答、ネットワーク公開範囲やアクセス制御に確認の余地がある。
 
 ## 引き継ぎ時の注意
 - `config.json` とアイコンの既存内容を壊さない。
