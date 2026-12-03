@@ -27,14 +27,14 @@ Windows PCをスマートフォンやタブレットから操作するStreamPad�
 - 現行起動対象は `stream_pad.py`。既存設定とアイコンを維持する方針。
 - マウスワーカー末尾の固定10ms sleepを削除し、キュー待機でイベント処理する方式に変更。
 - `python _tools/run_checks.py` は PASS。構文チェック34ファイル、テスト3件成功。
-- Gitブランチは `main`。`stream_pad.py` が変更済み。`RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡。公開可能なファイルだけを追加対象にする。
+- 変更をコミット済み: `5af381d`（`Remove mouse worker polling delay`）。ブランチは `main`。作業ツリーの変更はなく、`RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡のまま。
 - マウスワーカー専用テストは未追加。実機で遅延・滑らかさ・CPU負荷を確認していない。リモート設定・pushは未実施。
 
 ## 次にやること
-- 固定sleep削除後のワーカー挙動を確認し、必要なら専用テストを追加する。
-- `python _tools/run_checks.py` を再実行して PASS を確認する。
-- `stream_pad.py` とメモの差分を確認し、公開可能なファイルだけを指定して Git に追加・コミットする。pushは行わない。
 - 実機で遅延・滑らかさ・CPU負荷を確認する。
+- マウスワーカーのキュー待機と入力イベント処理に専用テストを追加するか検討する。
+- 次のコード変更後は `python _tools/run_checks.py` を実行する。
+- リモート設定やpushは、必要性を確認してから別途行う。
 
 ## 既知の問題
 - 主要コードが単一ファイルに集中している。
