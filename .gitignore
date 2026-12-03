@@ -1,0 +1,10 @@
+config.json
+config.json.tmp
+venv/
+_out/
+.exa_bridge/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+stream_pad_v*.py
+stream_pad_30.py
