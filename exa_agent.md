@@ -25,9 +25,9 @@
 - 検査は `python _tools/run_checks.py`。
 
 ## 現在の状況
-- Gitのブランチは `main`。メモの更新はコミット済み。`RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡。
-- 前回の検査は PASS（構文チェック35ファイル、テスト5件成功）。
-- 職場用OneDriveのデスクトップに `StreamPad.lnk` があることを確認。リンク先をコマンドで調べようとしたが、`readlink` は許可されず、バイナリ検索でも一致なし。画面操作は拒否されているため、リンク先は未確認。
+- Gitのブランチは `main`。直近のメモ更新はコミット済み。`RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡。
+- `python _tools/run_checks.py` を実行し、構文チェック35ファイル、テスト5件成功で `RESULT: PASS`。
+- 職場用OneDriveのデスクトップに `StreamPad.lnk` がある。リンク先をコマンドで確認しようとしたが、`readlink` は許可されず、バイナリ検索でも一致なし。画面操作は拒否されており、リンク先は未確認。
 
 ## 次にやること
 - デスクトップのStreamPadショートカットのリンク先を確認する。全モニターの縮小スクリーンショットでは特定できなかったため、次回は必要なら対象モニターを個別に撮影する。
