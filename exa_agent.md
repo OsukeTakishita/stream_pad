@@ -25,11 +25,10 @@
 - 検査は `python _tools/run_checks.py`。
 
 ## 現在の状況
-- Gitのブランチは `main`。`RUN_STREAM_PAD.bat`、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡。
-- マウスワーカーの専用テスト2件が成功。
+- Gitのブランチは `main`。引き継ぎメモの更新をコミット `b309995` に記録済み。起動バッチ、`_tmp/`、`_tools/`、`icon/`、`screenshots/` は未追跡。
+- `RUN_STREAM_PAD.bat` を起動する `StreamPad.lnk` をデスクトップに新規作成済み。作成コマンドは正常終了したが、リンク先の実機確認は未実施。
 - 利用者から実機での遅延・滑らかさ・CPU負荷に問題なしとの報告あり。
-- `RUN_STREAM_PAD.bat` を起動する `StreamPad.lnk` をデスクトップに新規作成した。作成コマンドは正常終了し、デスクトップ上の作成先が表示された。
-- ショートカットのリンク先の実機確認は未実施。
+- `python _tools/run_checks.py` は構文チェックとテストに成功。5件 PASS。
 
 ## 次にやること
 - ショートカット作成は完了。必要なら利用者にリンク先の確認方法を案内する。
